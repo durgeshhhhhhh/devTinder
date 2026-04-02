@@ -2,15 +2,18 @@ import { useEffect, useState } from "react";
 import { BASE_URL } from "../utils/constant";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router";
 import { addRequests, removeRequest } from "../utils/requestSlice";
 import RequestShimmer from "./ShimmerUi/RequestShimmer";
 
 const Requests = () => {
   const dispatch = useDispatch();
   const requests = useSelector((store) => store.request);
+  const user = useSelector((store) => store.user);
   const [animatingCard, setAnimatingCard] = useState(null);
   const [toast, setToast] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const navigate = useNavigate();
 
   const showToast = (message, type = "success") => {
     setToast({ message, type });
@@ -24,7 +27,7 @@ const Requests = () => {
       await axios.post(
         BASE_URL + "/request/review/" + status + "/" + requestId,
         {},
-        { withCredentials: true }
+        { withCredentials: true },
       );
 
       setTimeout(() => {
@@ -34,7 +37,7 @@ const Requests = () => {
           status === "accepted"
             ? `🎉 You're now connected with ${userName}!`
             : `Request from ${userName} declined successfully`,
-          status === "accepted" ? "success" : "info"
+          status === "accepted" ? "success" : "info",
         );
       }, 500);
     } catch (error) {
@@ -58,6 +61,9 @@ const Requests = () => {
   };
 
   useEffect(() => {
+    if (!user) {
+      return navigate("/login");
+    }
     fetchRequests();
   }, []);
 
@@ -104,8 +110,8 @@ const Requests = () => {
               toast.type === "success"
                 ? "alert-success"
                 : toast.type === "error"
-                ? "alert-error"
-                : "alert-info"
+                  ? "alert-error"
+                  : "alert-info"
             }`}
           >
             {toast.type === "success" && (
@@ -217,8 +223,8 @@ const Requests = () => {
                   isAnimating && animatingCard.type === "accepted"
                     ? "ring-4 ring-success/50"
                     : isAnimating && animatingCard.type === "rejected"
-                    ? "ring-4 ring-error/50"
-                    : ""
+                      ? "ring-4 ring-error/50"
+                      : ""
                 }`}
               >
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-secondary to-primary"></div>

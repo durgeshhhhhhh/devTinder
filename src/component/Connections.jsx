@@ -1,14 +1,17 @@
 import axios from "axios";
 import { BASE_URL } from "../utils/constant";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { addConnections } from "../utils/connectionSlice";
 import ConnectionShimmer from "./ShimmerUi/ConnectionShimmer";
 import { Link } from "react-router";
 
 const Connections = () => {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const connections = useSelector((store) => store.connection);
+  const user = useSelector((store) => store.user);
   const [isLoading, setIsLoading] = useState(true);
 
   const fetchConnections = async () => {
@@ -25,6 +28,9 @@ const Connections = () => {
   };
 
   useEffect(() => {
+    if (!user) {
+      return navigate("/login");
+    }
     fetchConnections();
   }, []);
 

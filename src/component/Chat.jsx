@@ -94,18 +94,6 @@ const Chat = () => {
       ]);
     });
 
-    // socket.on("userOnline", ({ userId: onlineUserId }) => {
-    //   if (onlineUserId === targetUserId) {
-    //     setIsOnline(true);
-    //   }
-    // });
-
-    // socket.on("userOffline", ({ userId: offlineUserId }) => {
-    //   if (offlineUserId === targetUserId) {
-    //     setIsOnline(false);
-    //   }
-    // });
-
     return () => {
       socket.disconnect();
     };
@@ -125,12 +113,6 @@ const Chat = () => {
     });
     setNewMessage("");
   };
-
-  //   const formatTime = (dateString) => {
-  //     if (!dateString) return "";
-  //     const date = new Date(dateString);
-  //     return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  //   };
 
   return (
     <div className="flex flex-col h-[calc(100vh-140px)] max-w-5xl mx-auto w-full bg-base-100 rounded-xl shadow-xl overflow-hidden border border-base-300">
